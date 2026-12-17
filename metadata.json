@@ -1,0 +1,6 @@
+{
+  "name": "Product Expiry Diary",
+  "description": "Offline-first Bengali and English product expiry ledger, inventory manager, barcode scanner, and expiry alert diary.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
