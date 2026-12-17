@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRODUCT EXPIRY DIARY</title>
+    <style>
+        :root { --bg-main: #07090f; --text-main: #ffffff; --font-scale: 1; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-main); padding-bottom: 90px; font-size: calc(14px * var(--font-scale)); }
+        #referralScreen { position: fixed; inset: 0; background: linear-gradient(150deg, #090d1a, #1c0d2b); z-index: 9999; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .ref-card { background: #111524; border: 2px solid #2563eb; border-radius: 18px; padding: 26px 20px; width: 100%; max-width: 380px; text-align: center; box-shadow: 0 12px 35px rgba(0,0,0,0.85); }
+        .ref-card h2 { color: #38bdf8; margin-bottom: 8px; font-size: 20px; }
+        .ref-card p { color: #cbd5e1; font-size: 13px; margin-bottom: 16px; line-height: 1.4; }
+        .ref-card input { width: 100%; padding: 12px; border-radius: 10px; border: 1.5px solid #3b82f6; background: #07090f; color: #fff; font-size: 15px; text-align: center; margin-bottom: 14px; outline: none; }
+        .ref-card button { width: 100%; padding: 12px; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; }
+        .header { background: linear-gradient(160deg, #1e112e, #0c101c); padding: 16px; border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; box-shadow: 0 8px 24px rgba(0,0,0,0.85); border-bottom: 1.5px solid #2c344e; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .top-bar h1 { font-size: calc(18px * var(--font-scale)); font-weight: 800; letter-spacing: 0.4px; color: #fff; }
+        .top-actions { display: flex; gap: 8px; align-items: center; }
+        .icon-btn { background: #192136; color: #fbbf24; border: 1px solid #3b466b; padding: 5px 9px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+        .search-row { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
+        .search-box { flex: 1; background: #111524; border: 1.5px solid #2c3552; border-radius: 10px; padding: 8px 10px; display: flex; align-items: center; }
+        .search-box input { background: transparent; border: none; color: #fff; width: 100%; outline: none; font-size: 13px; margin-left: 6px; }
+        .profile-pill { display: flex; align-items: center; gap: 5px; background: #111524; padding: 6px 10px; border-radius: 20px; border: 1.5px solid #3b82f6; font-size: 11px; font-weight: 700; white-space: nowrap; }
+        .status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .st-pill { padding: 8px 4px; border-radius: 10px; text-align: center; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .st-pill span { display: block; font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+        .st-fresh { background: #033b19; color: #4ade80; border: 1.5px solid #16a34a; }
+        .st-soon { background: #591f03; color: #fb923c; border: 1.5px solid #ea580c; }
+        .st-exp { background: #590611; color: #f87171; border: 1.5px solid #dc2626; }
+        .main-grid { padding: 14px 16px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .big-card { border-radius: 16px; padding: 16px 12px; display: flex; flex-direction: column; justify-content: space-between; min-height: 148px; cursor: pointer; box-shadow: 0 8px 18px rgba(0,0,0,0.7); transition: transform 0.12s; }
+        .big-card:active { transform: scale(0.97); }
+        .big-icon { font-size: 32px; margin-bottom: 10px; text-align: center; }
+        .big-card h3 { font-size: calc(14px * var(--font-scale)); margin-bottom: 4px; font-weight: 800; }
+        .big-card p { font-size: 11px; color: rgba(255,255,255,0.85); line-height: 1.3; }
+        .c-teal { background: linear-gradient(155deg, #074544, #032224); border: 1.5px solid #14b8a6; }
+        .c-blue { background: linear-gradient(155deg, #091d5c, #040d30); border: 1.5px solid #3b82f6; }
+        .c-green { background: linear-gradient(155deg, #033b19, #011f0c); border: 1.5px solid #22c55e; }
+        .c-orange { background: linear-gradient(155deg, #541c04, #2b0d01); border: 1.5px solid #f97316; }
+        .mini-grid { padding: 0 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .mini-card { border-radius: 14px; padding: 12px 6px; text-align: center; cursor: pointer; box-shadow: 0 5px 12px rgba(0,0,0,0.6); }
+        .mini-card .m-ico { font-size: 20px; margin-bottom: 5px; }
+        .mini-card span { font-size: 11px; font-weight: 700; display: block; }
+        .m-green { background: #042b14; border: 1.5px solid #16a34a; }
+        .m-blue { background: #07153b; border: 1.5px solid #2563eb; }
+        .m-red { background: #3d050e; border: 1.5px solid #dc2626; }
+        .m-cyan { background: #062c3b; border: 1.5px solid #06b6d4; }
+        .m-dark { background: #111524; border: 1.5px solid #475569; }
+        .m-purple { background: #23093d; border: 1.5px solid #9333ea; }
+        .sub-page { padding: 16px; display: none; }
+        .sub-page.active { display: block; }
+        .sub-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .back-btn { background: #1e293b; color: #fff; border: 1.5px solid #475569; padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; }
+        .reg-box { background: #0e1320; border: 2px solid #2563eb; border-radius: 12px; overflow-x: auto; }
+        .reg-top { background: #1e3a8a; padding: 10px 12px; font-weight: bold; font-size: 13px; display: flex; justify-content: space-between; }
+        table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 460px; }
+        th, td { border: 1px solid #283559; padding: 8px 6px; text-align: left; }
+        th { background: #172554; color: #93c5fd; }
+        .pg-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+        .pg-btn { background: #2563eb; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .item-box { background: #111524; border: 1px solid #28314d; border-left: 6px solid #16a34a; border-radius: 12px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .item-box.soon { border-left-color: #ea580c; }
+        .item-box.expired { border-left-color: #dc2626; }
+        .prod-thumb { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; background: #1e293b; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+        .btn-group { display: flex; gap: 5px; flex-shrink: 0; }
+        .btn-mini { padding: 6px 9px; border: none; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; color: #fff; }
+        .fab { position: fixed; bottom: 20px; right: 20px; width: 56px; height: 56px; background: linear-gradient(135deg, #10b981, #047857); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: bold; box-shadow: 0 6px 22px rgba(16, 185, 129, 0.55); cursor: pointer; border: 2px solid #6ee7b7; z-index: 100; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; z-index: 600; padding: 16px; }
+        .modal-card { background: #111524; border: 1.5px solid #3b82f6; border-radius: 16px; padding: 18px; width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto; }
+        .modal-card h3 { color: #38bdf8; margin-bottom: 12px; }
+        .modal-card label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 4px; }
+        .modal-card input, .modal-card select, .modal-card textarea { width: 100%; padding: 9px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #475569; background: #07090f; color: #fff; font-size: 13px; }
+        .modal-footer { display: flex; gap: 10px; margin-top: 6px; }
+        .btn-save { flex: 1; background: #16a34a; color: #fff; border: none; padding: 11px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .btn-cancel { flex: 1; background: #475569; color: #fff; border: none; padding: 11px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div id="referralScreen">
+        <div class="ref-card">
+            <h2>🔐 PRODUCT EXPIRY DIARY</h2>
+            <p>অ্যাপটি প্রথমবার চালু করতে নিচে সঠিক Referral Name লিখুন (একবারই দিতে হবে):</p>
+            <input type="text" id="refInput" placeholder="Monarul_islam">
+            <button onclick="checkReferral()">Submit & Start App</button>
+        </div>
+    </div>
+
+    <div class="header" id="appHeader">
+        <div class="top-bar">
+            <h1 id="txtTitle">প্রোডাক্ট এক্সপায়ারি ডায়েরি</h1>
+            <div class="top-actions">
+                <button class="icon-btn" onclick="openModal('product')">✏️</button>
+                <button class="icon-btn" onclick="switchLang()" id="btnLang">English</button>
+            </div>
+        </div>
+        <div class="search-row">
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" id="searchInput" placeholder="পণ্য, সিরিয়াল বা বারকোড খুঁজুন..." onkeyup="searchAll()">
+            </div>
+            <div class="profile-pill">
+                <span>👤</span>
+                <span>Monarul_islam</span>
+            </div>
+        </div>
+        <div class="status-grid">
